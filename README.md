@@ -4,25 +4,28 @@ Interactive, mobile-responsive web app explaining the **epidemiology & probabili
 
 ## 🌐 Live App Links (Fly.io)
 
-- **Main App (UK House Math):** [https://lice-math-uk.fly.dev/](https://lice-math-uk.fly.dev/)
+- **Main App (UK House Math — 3 Long-Haired Females + Short-Haired Dad):** [https://lice-math-uk.fly.dev/](https://lice-math-uk.fly.dev/)
 - **Flat Survival (Off the Hair):** [https://lice-math-uk.fly.dev/flat-survival.html](https://lice-math-uk.fly.dev/flat-survival.html)
+- **Does Dirt Cause This?:** [https://lice-math-uk.fly.dev/does-dirt-cause-this.html](https://lice-math-uk.fly.dev/does-dirt-cause-this.html)
 - **Head Lice Myths Busted:** [https://lice-math-uk.fly.dev/myths.html](https://lice-math-uk.fly.dev/myths.html)
 - **How to Treat & Video Walkthroughs:** [https://lice-math-uk.fly.dev/treatment.html](https://lice-math-uk.fly.dev/treatment.html)
+- **Amazon UK Shopping List:** [https://lice-math-uk.fly.dev/shopping-list.html](https://lice-math-uk.fly.dev/shopping-list.html)
 - **Fly.io Dashboard:** [https://fly.io/apps/lice-math-uk](https://fly.io/apps/lice-math-uk)
 - **GitHub Repository:** [https://github.com/rifaterdemsahin/lice-math](https://github.com/rifaterdemsahin/lice-math)
 
 ---
 
-## 🧮 The General Math (UK Household: 2 Kids + 2 Parents)
+## 🧮 The General Math (UK Household: 2 Girls + Mum Long Hair, Dad Short Hair)
 
-- **UK Baseline (NHS):** ~**1 in 3 children (33%)** aged 4–11 get head lice in a year. On any random school day, **2%–8.3%** of children carry live lice (point prevalence).
+- **UK Baseline (NHS):** ~**1 in 3 children (33%)** aged 4–11 get head lice in a year. Girls with **long hair** have slightly higher risk (~**35%–38%**) due to greater hair contact area during play.
 - **Combined 2-Kid Annual Probability:**
-  $$P(\ge 1 \text{ kid infected}) = 1 - (1 - 0.30)(1 - 0.33) = 1 - 0.469 = \mathbf{53.1\%}$$
-- **Any Random Day (at 5% point prevalence each):**
-  $$1 - (1 - 0.05)^2 = \mathbf{9.8\%}$$
+  $$P(\ge 1 \text{ kid infected}) = 1 - (1 - 0.35)(1 - 0.38) = 1 - 0.403 = \mathbf{59.7\%}$$
+- **Any Random Day (at 5.5% point prevalence each):**
+  $$1 - (1 - 0.055)^2 = \mathbf{10.7\%}$$
 - **Household Secondary Spread (Once Inside):**
-  - Sibling-to-sibling: **~50%**
-  - Child-to-parent: **~25% per parent** → **43.8%** chance at least 1 parent catches it ($1 - 0.75^2$).
+  - Sister-to-sister (both long hair): **~60%**
+  - Mum (female, long hair): **~35%** | Dad (male, short hair): **~15%** → **44.8%** chance at least 1 parent catches it ($1 - 0.65 \times 0.85$).
+- **🔊 Edge TTS Read Aloud:** Every page includes a **Read Page Aloud (Edge TTS)** bar powered by `msedge-tts` (`en-GB-SoniaNeural`, `en-GB-LibbyNeural`, `en-GB-RyanNeural`).
 
 ---
 

@@ -14,18 +14,20 @@
       <div class="nav-links">
         <a href="/" class="nav-link active">🧮 House Math</a>
         <a href="/flat-survival.html" class="nav-link">🛋️ Flat Survival</a>
+        <a href="/does-dirt-cause-this.html" class="nav-link">🧼 Dirt?</a>
         <a href="/myths.html" class="nav-link">🕵️‍♂️ Myths</a>
-        <a href="/treatment.html" class="nav-link">🎬 How to Treat</a>
+        <a href="/treatment.html" class="nav-link">🎬 Treat &amp; Videos</a>
+        <a href="/shopping-list.html" class="nav-link">🛒 Amazon List</a>
       </div>
     </div>
   </nav>
   <header class="hero">
     <div class="container">
-      <div class="badge">🇬🇧 UK Household Epidemiology &bull; NHS-Grounded Math</div>
-      <h1>🪲 UK Lice Math: 2 Kids &amp; 2 Parents</h1>
+      <div class="badge">🇬🇧 UK Household Epidemiology &bull; Long-Hair Risk Adjusted</div>
+      <h1>🪲 UK Lice Math: 2 Girls (Long Hair) + Mum &amp; Dad</h1>
       <p class="subtitle">
-        One child in <strong>nursery (age 4)</strong>, one in <strong>primary school (age 10)</strong>, plus <strong>2 parents</strong>.
-        What are the real odds of getting head lice—and why do they keep coming back after treatment?
+        <strong>Dad is male (short hair)</strong> 👨🏻; <strong>Mum, Age 4 (Nursery), and Age 10 (Primary) are female with long hair</strong> 👩🏻👧🏼👧🏽.
+        Long hair increases head-to-head capture area—here is what the UK math says for your house!
       </p>
       <div class="preset-bar" role="group" aria-label="Scenario presets">
         <button type="button" class="preset-btn active" data-preset="nhs">NHS Baseline</button>
@@ -73,15 +75,15 @@
         <div class="household-grid">
           <div class="member-card">
             <div class="member-header">
-              <span class="avatar" aria-hidden="true">🧒</span>
+              <span class="avatar" aria-hidden="true">👧🏼</span>
               <div>
-                <h3>Kid 1 &bull; Age 4</h3>
-                <span class="tag">Nursery</span>
+                <h3>Kid 1 &bull; Age 4 (Female)</h3>
+                <span class="tag">Nursery &bull; Long Hair</span>
               </div>
             </div>
             <div class="stat-row">
-              <span>Annual risk</span>
-              <strong id="val-kid1-annual">30%</strong>
+              <span>Annual risk (long hair)</span>
+              <strong id="val-kid1-annual">35%</strong>
             </div>
             <div class="stat-row">
               <span>Close friends</span>
@@ -95,15 +97,15 @@
 
           <div class="member-card">
             <div class="member-header">
-              <span class="avatar" aria-hidden="true">🎒</span>
+              <span class="avatar" aria-hidden="true">👧🏽</span>
               <div>
-                <h3>Kid 2 &bull; Age 10</h3>
-                <span class="tag">Primary School</span>
+                <h3>Kid 2 &bull; Age 10 (Female)</h3>
+                <span class="tag">Primary &bull; Long Hair</span>
               </div>
             </div>
             <div class="stat-row">
-              <span>Annual risk</span>
-              <strong id="val-kid2-annual">33%</strong>
+              <span>Annual risk (long hair)</span>
+              <strong id="val-kid2-annual">38%</strong>
             </div>
             <div class="stat-row">
               <span>Close friends</span>
@@ -117,37 +119,37 @@
 
           <div class="member-card">
             <div class="member-header">
-              <span class="avatar" aria-hidden="true">👩</span>
+              <span class="avatar" aria-hidden="true">👩🏻</span>
               <div>
-                <h3>Parent 1</h3>
-                <span class="tag">Household Contact</span>
+                <h3>Mum (Female)</h3>
+                <span class="tag">Long Hair &bull; Higher Risk</span>
               </div>
             </div>
             <div class="stat-row">
               <span>If 1 kid infected</span>
-              <strong id="val-p1-cond">25%</strong>
+              <strong id="val-p1-cond">35%</strong>
             </div>
             <div class="stat-row">
               <span>Overall annual risk</span>
-              <strong id="val-p1-annual">13.3%</strong>
+              <strong id="val-p1-annual">20.9%</strong>
             </div>
           </div>
 
           <div class="member-card">
             <div class="member-header">
-              <span class="avatar" aria-hidden="true">👨</span>
+              <span class="avatar" aria-hidden="true">👨🏻</span>
               <div>
-                <h3>Parent 2</h3>
-                <span class="tag">Household Contact</span>
+                <h3>Dad (Male)</h3>
+                <span class="tag">Short Hair &bull; Lower Risk</span>
               </div>
             </div>
             <div class="stat-row">
               <span>If 1 kid infected</span>
-              <strong id="val-p2-cond">25%</strong>
+              <strong id="val-p2-cond">15%</strong>
             </div>
             <div class="stat-row">
               <span>Overall annual risk</span>
-              <strong id="val-p2-annual">13.3%</strong>
+              <strong id="val-p2-annual">9.0%</strong>
             </div>
           </div>
         </div>
@@ -185,31 +187,31 @@
         <div class="controls">
           <div class="control-group">
             <label for="slider-kid1-annual">
-              <span>Kid 1 (Age 4 Nursery) Annual Risk</span>
-              <strong id="lbl-kid1-annual">30%</strong>
+              <span>👧🏼 Kid 1 (Age 4, Female, Long Hair) Annual Risk</span>
+              <strong id="lbl-kid1-annual">35%</strong>
             </label>
-            <input type="range" id="slider-kid1-annual" min="10" max="65" value="30" />
+            <input type="range" id="slider-kid1-annual" min="10" max="70" value="35" />
           </div>
 
           <div class="control-group">
             <label for="slider-kid2-annual">
-              <span>Kid 2 (Age 10 Primary) Annual Risk</span>
-              <strong id="lbl-kid2-annual">33%</strong>
+              <span>👧🏽 Kid 2 (Age 10, Female, Long Hair) Annual Risk</span>
+              <strong id="lbl-kid2-annual">38%</strong>
             </label>
-            <input type="range" id="slider-kid2-annual" min="10" max="65" value="33" />
+            <input type="range" id="slider-kid2-annual" min="10" max="70" value="38" />
           </div>
 
           <div class="control-group">
             <label for="slider-point-prev">
-              <span>School/Nursery Daily Point Prevalence</span>
-              <strong id="lbl-point-prev">5%</strong>
+              <span>🏫 School/Nursery Daily Point Prevalence</span>
+              <strong id="lbl-point-prev">5.5%</strong>
             </label>
-            <input type="range" id="slider-point-prev" min="2" max="15" step="0.5" value="5" />
+            <input type="range" id="slider-point-prev" min="2" max="15" step="0.5" value="5.5" />
           </div>
 
           <div class="control-group">
             <label for="slider-kid1-friends">
-              <span>Kid 1 Close Head-to-Head Friends</span>
+              <span>👧🏼 Kid 1 Close Head-to-Head Friends</span>
               <strong id="lbl-kid1-friends">5</strong>
             </label>
             <input type="range" id="slider-kid1-friends" min="1" max="15" value="5" />
@@ -217,7 +219,7 @@
 
           <div class="control-group">
             <label for="slider-kid2-friends">
-              <span>Kid 2 Close Head-to-Head Friends</span>
+              <span>👧🏽 Kid 2 Close Head-to-Head Friends</span>
               <strong id="lbl-kid2-friends">6</strong>
             </label>
             <input type="range" id="slider-kid2-friends" min="1" max="15" value="6" />
@@ -225,18 +227,26 @@
 
           <div class="control-group">
             <label for="slider-sibling">
-              <span>Sibling-to-Sibling Transmission</span>
-              <strong id="lbl-sibling">50%</strong>
+              <span>👯‍♀️ Sister-to-Sister Spread (Both Long Hair)</span>
+              <strong id="lbl-sibling">60%</strong>
             </label>
-            <input type="range" id="slider-sibling" min="15" max="85" value="50" />
+            <input type="range" id="slider-sibling" min="15" max="90" value="60" />
           </div>
 
           <div class="control-group">
-            <label for="slider-parent">
-              <span>Child-to-Parent Transmission (per parent)</span>
-              <strong id="lbl-parent">25%</strong>
+            <label for="slider-mum">
+              <span>👩🏻 Mum (Female, Long Hair) Catch Risk</span>
+              <strong id="lbl-mum">35%</strong>
             </label>
-            <input type="range" id="slider-parent" min="5" max="60" value="25" />
+            <input type="range" id="slider-mum" min="5" max="70" value="35" />
+          </div>
+
+          <div class="control-group">
+            <label for="slider-dad">
+              <span>👨🏻 Dad (Male, Short Hair) Catch Risk</span>
+              <strong id="lbl-dad">15%</strong>
+            </label>
+            <input type="range" id="slider-dad" min="5" max="50" value="15" />
           </div>
         </div>
       </div>
@@ -389,5 +399,6 @@
   </footer>
 
   <script src="/app.js"></script>
+  <script src="/tts.js"></script>
 </body>
 </html>

@@ -1,10 +1,17 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const { MsEdgeTTS, OUTPUT_FORMAT } = require('msedge-tts');
 
 const PORT = parseInt(process.env.PORT, 10) || 30080;
 const HOST = '0.0.0.0';
 const PUBLIC_DIR = path.join(__dirname, 'public');
+
+const ALLOWED_VOICES = new Set([
+  'en-GB-SoniaNeural',
+  'en-GB-LibbyNeural',
+  'en-GB-RyanNeural',
+]);
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -22,6 +29,57 @@ const server = http.createServer((req, res) => {
   if (urlPath === '/health') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ status: 'ok', app: 'lice-math' }));
+    return;
+  }
+
+  if (urlPath === '/api/tts' && req.method === 'POST') {
+    let body = '';
+    req.on('data', (chunk) => {
+      body += chunk;
+      if (body.length > 16384) req.destroy();
+    });
+    req.on('end', async () => {
+      try {
+        const parsed = JSON.parse(body || '{}');
+        const rawText = String(parsed.text || '').replace(/\s+/g, ' ').trim();
+        if (!rawText) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Missing text' }));
+          return;
+        }
+        const text = rawText.slice(0, 2500);
+        const voice = ALLOWED_VOICES.has(parsed.voice) ? parsed.voice : 'en-GB-SoniaNeural';
+
+        const tts = new MsEdgeTTS();
+        await tts.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
+        const { audioStream } = tts.toStream(text);
+
+        const chunks = [];
+        audioStream.on('data', (c) => chunks.push(c));
+        audioStream.on('end', () => {
+          const buf = Buffer.concat(chunks);
+          res.writeHead(200, {
+            'Content-Type': 'audio/mpeg',
+            'Content-Length': buf.length,
+            'Cache-Control': 'no-store',
+          });
+          res.end(buf);
+        });
+        audioStream.on('error', (err) => {
+          console.error('Edge TTS stream error:', err.message);
+          if (!res.headersSent) {
+            res.writeHead(502, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ error: 'TTS stream failed' }));
+          }
+        });
+      } catch (err) {
+        console.error('Edge TTS error:', err.message);
+        if (!res.headersSent) {
+          res.writeHead(502, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'TTS synthesis failed' }));
+        }
+      }
+    });
     return;
   }
 

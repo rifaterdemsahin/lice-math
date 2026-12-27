@@ -28,31 +28,34 @@
 
   const PRESETS = {
     nhs: {
-      kid1Annual: 30,
-      kid2Annual: 33,
-      pointPrev: 5,
+      kid1Annual: 35,
+      kid2Annual: 38,
+      pointPrev: 5.5,
       kid1Friends: 5,
       kid2Friends: 6,
-      sibling: 50,
-      parent: 25,
+      sibling: 60,
+      mum: 35,
+      dad: 15,
     },
     spike: {
-      kid1Annual: 39,
-      kid2Annual: 43,
-      pointPrev: 8,
+      kid1Annual: 45,
+      kid2Annual: 49,
+      pointPrev: 8.5,
       kid1Friends: 6,
       kid2Friends: 7,
-      sibling: 55,
-      parent: 30,
+      sibling: 68,
+      mum: 42,
+      dad: 20,
     },
     sleepover: {
-      kid1Annual: 42,
-      kid2Annual: 48,
-      pointPrev: 8.5,
+      kid1Annual: 48,
+      kid2Annual: 54,
+      pointPrev: 9,
       kid1Friends: 8,
       kid2Friends: 10,
-      sibling: 65,
-      parent: 35,
+      sibling: 75,
+      mum: 48,
+      dad: 22,
     },
   };
 
@@ -65,7 +68,8 @@
     kid1Friends: document.getElementById('slider-kid1-friends'),
     kid2Friends: document.getElementById('slider-kid2-friends'),
     sibling: document.getElementById('slider-sibling'),
-    parent: document.getElementById('slider-parent'),
+    mum: document.getElementById('slider-mum'),
+    dad: document.getElementById('slider-dad'),
   };
 
   function pct(val) {
@@ -79,7 +83,8 @@
     const f1 = parseInt(els.kid1Friends.value, 10);
     const f2 = parseInt(els.kid2Friends.value, 10);
     const sibSpread = parseFloat(els.sibling.value) / 100;
-    const parentSpread = parseFloat(els.parent.value) / 100;
+    const mumSpread = parseFloat(els.mum.value) / 100;
+    const dadSpread = parseFloat(els.dad.value) / 100;
 
     // Labels
     document.getElementById('lbl-kid1-annual').textContent = `${Math.round(p1 * 100)}%`;
@@ -88,13 +93,15 @@
     document.getElementById('lbl-kid1-friends').textContent = f1;
     document.getElementById('lbl-kid2-friends').textContent = f2;
     document.getElementById('lbl-sibling').textContent = `${Math.round(sibSpread * 100)}%`;
-    document.getElementById('lbl-parent').textContent = `${Math.round(parentSpread * 100)}%`;
+    document.getElementById('lbl-mum').textContent = `${Math.round(mumSpread * 100)}%`;
+    document.getElementById('lbl-dad').textContent = `${Math.round(dadSpread * 100)}%`;
 
     // Combined house probabilities
     const pHouseAnnual = 1 - (1 - p1) * (1 - p2);
     const pHouseDaily = 1 - Math.pow(1 - pointPrev, 2);
-    const pAtLeastOneParentCond = 1 - Math.pow(1 - parentSpread, 2);
-    const pParentAnnual = pHouseAnnual * parentSpread;
+    const pAtLeastOneParentCond = 1 - (1 - mumSpread) * (1 - dadSpread);
+    const pMumAnnual = pHouseAnnual * mumSpread;
+    const pDadAnnual = pHouseAnnual * dadSpread;
 
     // Friend-network term probability: 1 - (1 - termFriendPrev * contactTransfer)^friends
     // Using effective term exposure ~ 2.4 * pointPrev with 50% transfer across repeated head-to-head play
@@ -116,18 +123,18 @@
     document.getElementById('val-kid2-friends').textContent = f2;
     document.getElementById('val-kid2-friend-risk').textContent = pct(kid2FriendTerm * 100);
 
-    document.getElementById('val-p1-cond').textContent = `${Math.round(parentSpread * 100)}%`;
-    document.getElementById('val-p1-annual').textContent = pct(pParentAnnual * 100);
-    document.getElementById('val-p2-cond').textContent = `${Math.round(parentSpread * 100)}%`;
-    document.getElementById('val-p2-annual').textContent = pct(pParentAnnual * 100);
+    document.getElementById('val-p1-cond').textContent = `${Math.round(mumSpread * 100)}%`;
+    document.getElementById('val-p1-annual').textContent = pct(pMumAnnual * 100);
+    document.getElementById('val-p2-cond').textContent = `${Math.round(dadSpread * 100)}%`;
+    document.getElementById('val-p2-annual').textContent = pct(pDadAnnual * 100);
 
     // Formula box
     document.getElementById('formula-house-calc').innerHTML =
       `1 &minus; (${(1 - p1).toFixed(2)} &times; ${(1 - p2).toFixed(2)}) = <strong>${pct(pHouseAnnual * 100)}</strong>`;
     document.getElementById('formula-sibling').innerHTML =
-      `<strong>${Math.round(sibSpread * 100)}%</strong> (shared sofas, cuddles, play, pillows)`;
+      `<strong>${Math.round(sibSpread * 100)}%</strong> (shared sofas, cuddles, long-hair play, pillows)`;
     document.getElementById('formula-parent-calc').innerHTML =
-      `1 &minus; ${(1 - parentSpread).toFixed(2)}&sup2; = <strong>${pct(pAtLeastOneParentCond * 100)}</strong>`;
+      `1 &minus; (${(1 - mumSpread).toFixed(2)} &times; ${(1 - dadSpread).toFixed(2)}) = <strong>${pct(pAtLeastOneParentCond * 100)}</strong>`;
 
     const expectedIntros = p1 + p2;
     const monthsBetween = expectedIntros > 0 ? Math.round(12 / expectedIntros) : 99;
@@ -154,7 +161,8 @@
       els.kid1Friends.value = p.kid1Friends;
       els.kid2Friends.value = p.kid2Friends;
       els.sibling.value = p.sibling;
-      els.parent.value = p.parent;
+      els.mum.value = p.mum;
+      els.dad.value = p.dad;
       update();
     });
   });
