@@ -5,6 +5,7 @@ Interactive, mobile-responsive web app explaining the **epidemiology & probabili
 ## 🌐 Live App Links (Fly.io)
 
 - **Main App (UK House Math — 3 Long-Haired Females + Short-Haired Dad):** [https://lice-math-uk.fly.dev/](https://lice-math-uk.fly.dev/)
+- **Is There Lice at Home?:** [https://lice-math-uk.fly.dev/is-there-lice-at-home.html](https://lice-math-uk.fly.dev/is-there-lice-at-home.html)
 - **Flat Survival (Off the Hair):** [https://lice-math-uk.fly.dev/flat-survival.html](https://lice-math-uk.fly.dev/flat-survival.html)
 - **Does Dirt Cause This?:** [https://lice-math-uk.fly.dev/does-dirt-cause-this.html](https://lice-math-uk.fly.dev/does-dirt-cause-this.html)
 - **Head Lice Myths Busted:** [https://lice-math-uk.fly.dev/myths.html](https://lice-math-uk.fly.dev/myths.html)
