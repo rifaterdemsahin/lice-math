@@ -11,6 +11,7 @@ Interactive, mobile-responsive web app explaining the **epidemiology & probabili
 - **Does Dirt Cause This?:** [https://lice-math-uk.fly.dev/does-dirt-cause-this.html](https://lice-math-uk.fly.dev/does-dirt-cause-this.html)
 - **Head Lice Myths Busted:** [https://lice-math-uk.fly.dev/myths.html](https://lice-math-uk.fly.dev/myths.html)
 - **How to Treat & Video Walkthroughs:** [https://lice-math-uk.fly.dev/treatment.html](https://lice-math-uk.fly.dev/treatment.html)
+- **What Does a Metal Lice Comb Do?:** [https://lice-math-uk.fly.dev/metal-comb.html](https://lice-math-uk.fly.dev/metal-comb.html)
 - **Amazon UK Shopping List:** [https://lice-math-uk.fly.dev/shopping-list.html](https://lice-math-uk.fly.dev/shopping-list.html)
 - **Fly.io Dashboard:** [https://fly.io/apps/lice-math-uk](https://fly.io/apps/lice-math-uk)
 - **GitHub Repository:** [https://github.com/rifaterdemsahin/lice-math](https://github.com/rifaterdemsahin/lice-math)
