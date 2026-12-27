@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK Lice Math — 2 Kids (Age 4 &amp; 10) + 2 Parents Probability Calculator</title>
+  <meta name="description" content="Interactive UK head lice probability calculator for a 2-kid (nursery & primary school), 2-parent household, plus why lice return after treatment." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <nav class="top-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand">🪲 UK Lice Math</a>
+      <div class="nav-links">
+        <a href="/" class="nav-link active">🧮 House Math</a>
+        <a href="/flat-survival.html" class="nav-link">🛋️ Flat Survival</a>
+        <a href="/myths.html" class="nav-link">🕵️‍♂️ Myths</a>
+        <a href="/treatment.html" class="nav-link">🎬 How to Treat</a>
+      </div>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">🇬🇧 UK Household Epidemiology &bull; NHS-Grounded Math</div>
+      <h1>🪲 UK Lice Math: 2 Kids &amp; 2 Parents</h1>
+      <p class="subtitle">
+        One child in <strong>nursery (age 4)</strong>, one in <strong>primary school (age 10)</strong>, plus <strong>2 parents</strong>.
+        What are the real odds of getting head lice—and why do they keep coming back after treatment?
+      </p>
+      <div class="preset-bar" role="group" aria-label="Scenario presets">
+        <button type="button" class="preset-btn active" data-preset="nhs">NHS Baseline</button>
+        <button type="button" class="preset-btn" data-preset="spike">Sept / Jan School Spike (+30%)</button>
+        <button type="button" class="preset-btn" data-preset="sleepover">High-Contact Friends &amp; Sleepovers</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Top KPI Cards -->
+    <section class="kpi-grid" aria-label="Key probability metrics">
+      <article class="kpi-card highlight">
+        <div class="kpi-label">Annual House Probability</div>
+        <div class="kpi-value" id="kpi-annual-house">53.1%</div>
+        <div class="kpi-sub">Chance &ge;1 kid brings lice home this year</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Any Random Day</div>
+        <div class="kpi-value" id="kpi-daily-house">9.8%</div>
+        <div class="kpi-sub">Point prevalence across both kids today</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Parent Catch Risk</div>
+        <div class="kpi-value" id="kpi-parent-risk">43.8%</div>
+        <div class="kpi-sub">Chance &ge;1 parent gets it once inside home</div>
+      </article>
+      <article class="kpi-card warn">
+        <div class="kpi-label">Return After Treatment</div>
+        <div class="kpi-value" id="kpi-return-risk">28.0%</div>
+        <div class="kpi-sub" id="kpi-return-sub">Single Dimeticone (no Day 7 repeat)</div>
+      </article>
+    </section>
+
+    <!-- Household Breakdown + Interactive Sliders -->
+    <section class="panel-grid">
+      <div class="card">
+        <h2>1. The 4-Person UK Household</h2>
+        <p class="muted">
+          NHS data estimates <strong>~1 in 3 UK children (33%)</strong> aged 4–11 need head lice treatment each year,
+          with <strong>2%–8.3%</strong> carrying live lice on any single school day. Having two children in different
+          settings (nursery + primary) compounds the household odds.
+        </p>
+
+        <div class="household-grid">
+          <div class="member-card">
+            <div class="member-header">
+              <span class="avatar" aria-hidden="true">🧒</span>
+              <div>
+                <h3>Kid 1 &bull; Age 4</h3>
+                <span class="tag">Nursery</span>
+              </div>
+            </div>
+            <div class="stat-row">
+              <span>Annual risk</span>
+              <strong id="val-kid1-annual">30%</strong>
+            </div>
+            <div class="stat-row">
+              <span>Close friends</span>
+              <strong id="val-kid1-friends">5</strong>
+            </div>
+            <div class="stat-row">
+              <span>Term risk from friends</span>
+              <strong id="val-kid1-friend-risk">46.5%</strong>
+            </div>
+          </div>
+
+          <div class="member-card">
+            <div class="member-header">
+              <span class="avatar" aria-hidden="true">🎒</span>
+              <div>
+                <h3>Kid 2 &bull; Age 10</h3>
+                <span class="tag">Primary School</span>
+              </div>
+            </div>
+            <div class="stat-row">
+              <span>Annual risk</span>
+              <strong id="val-kid2-annual">33%</strong>
+            </div>
+            <div class="stat-row">
+              <span>Close friends</span>
+              <strong id="val-kid2-friends">6</strong>
+            </div>
+            <div class="stat-row">
+              <span>Term risk from friends</span>
+              <strong id="val-kid2-friend-risk">52.9%</strong>
+            </div>
+          </div>
+
+          <div class="member-card">
+            <div class="member-header">
+              <span class="avatar" aria-hidden="true">👩</span>
+              <div>
+                <h3>Parent 1</h3>
+                <span class="tag">Household Contact</span>
+              </div>
+            </div>
+            <div class="stat-row">
+              <span>If 1 kid infected</span>
+              <strong id="val-p1-cond">25%</strong>
+            </div>
+            <div class="stat-row">
+              <span>Overall annual risk</span>
+              <strong id="val-p1-annual">13.3%</strong>
+            </div>
+          </div>
+
+          <div class="member-card">
+            <div class="member-header">
+              <span class="avatar" aria-hidden="true">👨</span>
+              <div>
+                <h3>Parent 2</h3>
+                <span class="tag">Household Contact</span>
+              </div>
+            </div>
+            <div class="stat-row">
+              <span>If 1 kid infected</span>
+              <strong id="val-p2-cond">25%</strong>
+            </div>
+            <div class="stat-row">
+              <span>Overall annual risk</span>
+              <strong id="val-p2-annual">13.3%</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <h3>General Math Behind the House</h3>
+          <ul class="formula-list">
+            <li>
+              <strong>At least 1 kid gets lice this year:</strong>
+              <code>1 &minus; (1 &minus; P<sub>nursery</sub>) &times; (1 &minus; P<sub>school</sub>)</code>
+              = <span id="formula-house-calc">1 &minus; (0.70 &times; 0.67) = <strong>53.1%</strong></span>
+            </li>
+            <li>
+              <strong>Sibling-to-sibling spread once inside:</strong>
+              <span id="formula-sibling"><strong>50%</strong> (shared sofas, cuddles, play, pillows)</span>
+            </li>
+            <li>
+              <strong>At least 1 parent catches it (conditional):</strong>
+              <code>1 &minus; (1 &minus; P<sub>parent</sub>)&sup2;</code>
+              = <span id="formula-parent-calc">1 &minus; 0.75&sup2; = <strong>43.8%</strong></span>
+            </li>
+            <li>
+              <strong>Expected outbreaks per year (both kids):</strong>
+              <span id="formula-expected"><strong>0.63</strong> introductions/year (1 every ~19 months)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sliders Card -->
+      <div class="card">
+        <h2>2. Adjust Your Household Variables</h2>
+        <p class="muted">Tune the sliders to match your children's friend groups and local outbreak conditions.</p>
+
+        <div class="controls">
+          <div class="control-group">
+            <label for="slider-kid1-annual">
+              <span>Kid 1 (Age 4 Nursery) Annual Risk</span>
+              <strong id="lbl-kid1-annual">30%</strong>
+            </label>
+            <input type="range" id="slider-kid1-annual" min="10" max="65" value="30" />
+          </div>
+
+          <div class="control-group">
+            <label for="slider-kid2-annual">
+              <span>Kid 2 (Age 10 Primary) Annual Risk</span>
+              <strong id="lbl-kid2-annual">33%</strong>
+            </label>
+            <input type="range" id="slider-kid2-annual" min="10" max="65" value="33" />
+          </div>
+
+          <div class="control-group">
+            <label for="slider-point-prev">
+              <span>School/Nursery Daily Point Prevalence</span>
+              <strong id="lbl-point-prev">5%</strong>
+            </label>
+            <input type="range" id="slider-point-prev" min="2" max="15" step="0.5" value="5" />
+          </div>
+
+          <div class="control-group">
+            <label for="slider-kid1-friends">
+              <span>Kid 1 Close Head-to-Head Friends</span>
+              <strong id="lbl-kid1-friends">5</strong>
+            </label>
+            <input type="range" id="slider-kid1-friends" min="1" max="15" value="5" />
+          </div>
+
+          <div class="control-group">
+            <label for="slider-kid2-friends">
+              <span>Kid 2 Close Head-to-Head Friends</span>
+              <strong id="lbl-kid2-friends">6</strong>
+            </label>
+            <input type="range" id="slider-kid2-friends" min="1" max="15" value="6" />
+          </div>
+
+          <div class="control-group">
+            <label for="slider-sibling">
+              <span>Sibling-to-Sibling Transmission</span>
+              <strong id="lbl-sibling">50%</strong>
+            </label>
+            <input type="range" id="slider-sibling" min="15" max="85" value="50" />
+          </div>
+
+          <div class="control-group">
+            <label for="slider-parent">
+              <span>Child-to-Parent Transmission (per parent)</span>
+              <strong id="lbl-parent">25%</strong>
+            </label>
+            <input type="range" id="slider-parent" min="5" max="60" value="25" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Lice Come Back After Treatment -->
+    <section class="card full-width">
+      <h2>3. Why Do They Get Lice Back Even After Treatment? (And What Are the Chances?)</h2>
+      <p class="muted">
+        Up to <strong>25%–30% of families</strong> see live lice again within 14–30 days after a single treatment round.
+        In most cases, it isn't bad luck—it's predictable biology and social-network math.
+      </p>
+
+      <div class="causes-grid">
+        <article class="cause-card">
+          <div class="cause-top">
+            <span class="cause-pct">~60%</span>
+            <span class="cause-tag">of recurrences</span>
+          </div>
+          <h3>1. Missed Eggs Hatching (Days 7–10)</h3>
+          <p>
+            Most treatments kill crawling lice, <strong>not unhatched eggs (nits)</strong>. Eggs incubate with scalp warmth
+            and hatch <strong>7–10 days later</strong>. Skipping the Day 7 repeat treatment lets those nymphs grow and lay new eggs.
+          </p>
+        </article>
+
+        <article class="cause-card">
+          <div class="cause-top">
+            <span class="cause-pct">~22%</span>
+            <span class="cause-tag">of recurrences</span>
+          </div>
+          <h3>2. Untreated Friends ("Ping-Pong")</h3>
+          <p>
+            Under UK &amp; NHS rules, <strong>children are not excluded from school or nursery</strong> for head lice.
+            Your cleared child returns to the exact same 5–6 close friends who may still be untreated.
+          </p>
+        </article>
+
+        <article class="cause-card">
+          <div class="cause-top">
+            <span class="cause-pct">~12%</span>
+            <span class="cause-tag">of recurrences</span>
+          </div>
+          <h3>3. Insecticide Resistance</h3>
+          <p>
+            The NHS <strong>no longer recommends permethrin</strong> or traditional chemical insecticides due to widespread UK resistance.
+            Physical suffocation (<strong>4% dimeticone</strong>) or <strong>wet combing</strong> bypasses resistance.
+          </p>
+        </article>
+
+        <article class="cause-card">
+          <div class="cause-top">
+            <span class="cause-pct">~10%</span>
+            <span class="cause-tag">of recurrences</span>
+          </div>
+          <h3>4. Silent Household Carrier</h3>
+          <p>
+            Itching is an allergic reaction to louse saliva that can take <strong>2–6 weeks</strong> to start.
+            A parent or sibling can silently carry lice and re-infect the house unless <strong>everyone is checked the same day</strong>.
+          </p>
+        </article>
+      </div>
+
+      <!-- Treatment Strategy Simulator -->
+      <div class="treatment-simulator">
+        <h3>Compare Treatment Protocols &amp; 30-Day Return Chances</h3>
+        <div class="strategy-buttons" role="radiogroup" aria-label="Treatment strategy">
+          <button type="button" class="strategy-btn" data-strategy="permethrin">
+            <span class="s-title">Single Permethrin Wash</span>
+            <span class="s-risk">~50% return chance</span>
+          </button>
+          <button type="button" class="strategy-btn active" data-strategy="dimeticone1">
+            <span class="s-title">Single 4% Dimeticone (No Repeat)</span>
+            <span class="s-risk">~28% return chance</span>
+          </button>
+          <button type="button" class="strategy-btn" data-strategy="dimeticone2">
+            <span class="s-title">4% Dimeticone + Day 7 + Family Check</span>
+            <span class="s-risk">~7% return chance</span>
+          </button>
+          <button type="button" class="strategy-btn" data-strategy="wetcomb">
+            <span class="s-title">NHS Wet Combing (Days 1, 5, 9, 13, 17)</span>
+            <span class="s-risk">~8% return chance</span>
+          </button>
+        </div>
+
+        <div class="strategy-detail" id="strategy-detail">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
+      <!-- 17-Day NHS Wet Combing & Nit Hatching Timeline -->
+      <div class="timeline-box">
+        <h3>The 17-Day Lifecycle &amp; NHS Wet-Combing Window</h3>
+        <div class="timeline-steps">
+          <div class="t-step">
+            <span class="t-day">Day 1</span>
+            <span class="t-desc">First treatment / wet comb clears live lice. Unhatched eggs remain.</span>
+          </div>
+          <div class="t-step">
+            <span class="t-day">Day 5</span>
+            <span class="t-desc">Wet comb catches early-hatching nymphs before they mature.</span>
+          </div>
+          <div class="t-step danger">
+            <span class="t-day">Days 7–10</span>
+            <span class="t-desc">Peak nit hatch! Mandatory 2nd Dimeticone dose or Day 9 wet comb.</span>
+          </div>
+          <div class="t-step">
+            <span class="t-day">Day 13</span>
+            <span class="t-desc">Catches final wave of late-hatching eggs.</span>
+          </div>
+          <div class="t-step success">
+            <span class="t-day">Day 17</span>
+            <span class="t-desc">Final all-clear check across all 4 family members.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UK NHS Quick Checklist -->
+    <section class="card full-width nhs-box">
+      <h2>4. UK &amp; NHS Practical Checklist</h2>
+      <div class="nhs-grid">
+        <div>
+          <h4>Do</h4>
+          <ul>
+            <li>Only treat if you find a <strong>live, moving louse</strong> (empty nit shells alone don't mean active infection).</li>
+            <li>Check <strong>all 4 household members on the same day</strong> using a fine-toothed detection comb + conditioner.</li>
+            <li>Use <strong>4% dimeticone</strong> (with a Day 7 repeat) or strict <strong>Days 1, 5, 9, 13, 17 wet combing</strong>.</li>
+            <li>Let the nursery/school &amp; close-friend parents know so everyone checks at once (breaks ping-pong).</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Don't</h4>
+          <ul>
+            <li>Don't keep kids off nursery or primary school—UK guidance says attendance should continue.</li>
+            <li>Don't waste money on permethrin chemical shampoos (high UK resistance) or repellent sprays.</li>
+            <li>Don't boil-wash the whole house—head lice die within 24–48 hours off a warm human scalp.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>
+        Built for UK families &bull; Grounded in NHS &amp; UK epidemiological prevalence estimates (annual ~33% in ages 4–11; 2%–8.3% point prevalence).
+      </p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

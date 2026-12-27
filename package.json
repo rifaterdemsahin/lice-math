@@ -1,0 +1,12 @@
+{
+  "name": "lice-math",
+  "version": "1.0.0",
+  "description": "Interactive UK head lice probability & re-infestation calculator for a 2-kid, 2-parent household",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
